@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milk-DairyShop project</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+<body>
+        <header>
+            <nav class="navbar">
+                <div class="logo"><i class="fa-solid fa-bottle-droplet"></i> FreshMilk Dairy Shop</div>
+                <ul class="nav-links">
+                    <li><a href="#Home">Home</a></li>
+                    <li><a href="#Product">Product</a></li>
+                    <li><a href="#Cart">Cart<span id="cartBadge" class="cart-badge">0</span></a></li>
+                    <li><a href="#Order">Order</a></li>
+                </ul>
+            </nav>
+        </header> 
+
+    
+        <section id="Home" class="hero">
+            <h1>Fresh,pure Milk Deliverd Every Morning</h1>
+            <p>100% pure farm-fresh milk,curd,ghee,paneer,Milk cholates with pure cow milk</p>
+            <p class="timings"><strong>Shop Timing:</strong>Morning:6:00 AM - 10:00 AM <br>Evening:5:00 PM - 9:30 PM</p>
+            <a href="#Product" class="btn">View Products</a>
+        </section>
+
+
+        <section id="Product" class="Products">
+            <h2>Our Fresh Products</h2>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search milk🥛,paneer🧀,ghee🧈 here...."
+            />
+
+            <!-- Category filter buttons-->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="Milk">Milk🥛</button>
+                <button class="filter-btn" data-category="Dairy">Dairy</button>
+                <button class="filter-btn" data-category="ghee">Ghee</button>
+            </div>
+            
+            <div id="ProductList" class="product-grid"></div>
+                <template id="productTemplate">
+                <div class="product-card">
+                    <h3 class="title"></h3>
+                    <p class="price"></p>
+                    <button class="add-btn">Add to Cart</button>
+                </div>
+                </template> 
+        </section>
+
+
+
+        <!--cart section-->
+        <section id="Cart" class="Cart">
+            <h2>Your Cart</h2>
+
+            <ul id="CartItems">
+                <li>Your cart is empty.</li>
+            </ul>
+
+            <div class="Cart-summary">
+             <h3>Total Bill: ₹<span id="CartTotal">0</span></h3>
+             <button id="clearCartBtn" class="btn-secondary">Clear Cart</button>
+            </div>
+        </section>
+
+
+
+
+        <!--order section-->
+        <section id="Order" class="Order">
+            <h2>Order/Email Inquiry</h2>
+
+            <form id="OrderForm">
+                <input 
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter Your full name"
+                />
+                
+                <input 
+                    type="text"
+                    id="customerEmail"
+                    placeholder="Enter your Email"
+                />
+
+                <input 
+                    type="tel" 
+                    id="customerPhone"
+                    placeholder="Enter 10-digit Mobile NO"
+                />
+
+                <textarea 
+                    id="customerAddress"
+                    rows="3"
+                    placeholder="Delivery valid address"
+                ></textarea>
+
+                <p id="formMessage"></p>
+                <button type="submit" class="btn">Send Order/Email</button>
+
+
+             </form>
+        </section>
+
+
+        <footer>
+            <p>@ 2026 FreshMilk DairyShop. Fresh & Pure Daily.</p>
+        </footer>
+
+        <div id="toast" class="toast"></div>
+
+        <script src="script.js"></script>
+    
+</body>
+</html>
